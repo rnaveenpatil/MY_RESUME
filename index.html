@@ -150,6 +150,27 @@
             }
         }
 
+        /* ---------- Icons ---------- */
+        .icon-sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .icon {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            flex: 0 0 auto;
+            vertical-align: middle;
+        }
+
+        .icon-sm {
+            width: 14px;
+            height: 14px;
+        }
+
         /* ---------- Fixed portrait (right column) ---------- */
         .portrait {
             position: fixed;
@@ -350,6 +371,9 @@
         }
 
         .menu-foot a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             color: #fff;
             text-decoration: none;
             border-bottom: 1px solid rgba(255, 255, 255, 0.3);
@@ -411,15 +435,21 @@
             min-height: 100svh;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
-            padding: 120px var(--pad) 32px;
+            justify-content: space-between;
+            padding: 116px var(--pad) 32px;
+        }
+
+        .hero-head {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
         .hero-name {
             font-size: clamp(4rem, 15.5vw, 15rem);
             line-height: 0.82;
             letter-spacing: -0.03em;
-            margin-bottom: clamp(40px, 8vh, 120px);
+            margin-bottom: 0;
         }
 
         .hero-name .line {
@@ -463,7 +493,7 @@
             letter-spacing: 0.22em;
             text-transform: uppercase;
             color: rgba(255, 255, 255, 0.72);
-            margin-bottom: 26px;
+            margin-bottom: 0;
             display: flex;
             flex-wrap: wrap;
             gap: 8px 18px;
@@ -482,13 +512,53 @@
             background: rgba(255, 255, 255, 0.4);
         }
 
-        .hero-foot {
+        .hero-stats {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto;
-            gap: clamp(24px, 3vw, 48px);
-            align-items: end;
-            border-top: 1px solid rgba(255, 255, 255, 0.9);
-            padding-top: 22px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(16px, 2.6vw, 40px);
+            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+            padding: clamp(16px, 2.4vh, 26px) 0;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .hero-stat-num {
+            font-size: clamp(1.7rem, 2.8vw, 2.7rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.58);
+        }
+
+        .hero-deck {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(230px, 0.9fr);
+            gap: clamp(24px, 3vw, 56px);
+            align-items: start;
+        }
+
+        .hero-col {
+            min-width: 0;
+        }
+
+        .hero-col-label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
         }
 
         .section-label {
@@ -510,47 +580,140 @@
             font-weight: 400;
         }
 
-        .hero-foot .serif {
+        .hero-col-about .serif {
             font-size: clamp(1.6rem, 2.4vw, 2.1rem);
             line-height: 1;
         }
 
         .hero-about {
-            max-width: 340px;
+            max-width: 460px;
+            margin-top: 14px;
             font-size: 14.5px;
             line-height: 1.62;
             color: #ededed;
         }
 
-        .hero-actions {
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+        }
+
+        .hero-tags span {
+            padding: 5px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            font-size: 9.5px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.76);
+        }
+
+        .hero-now {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .hero-now li {
+            display: grid;
+            gap: 2px;
+            padding-left: 12px;
+            border-left: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .hero-now span {
+            font-size: 9.5px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .hero-now strong {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #ededed;
+        }
+
+        .hero-col-connect {
             display: flex;
             flex-direction: column;
-            align-items: flex-end;
-            gap: 10px;
-            font-size: 13.5px;
-            text-align: right;
+            gap: 14px;
+            align-items: flex-start;
         }
 
-        .hero-actions a {
+        .hero-col-connect .hero-col-label {
+            margin-bottom: 0;
+        }
+
+        .icon-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            border-radius: 50%;
+            color: #fff;
             text-decoration: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-            padding-bottom: 1px;
-            transition: border-color 0.3s ease, opacity 0.3s ease;
+            transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease,
+                transform 0.35s ease;
         }
 
-        .hero-actions a:hover {
+        .icon-btn:hover {
+            background: #fff;
+            color: #000;
             border-color: #fff;
-            opacity: 0.85;
+            transform: translateY(-3px);
         }
 
-        .hero-actions .arrow {
-            display: inline-block;
-            margin-left: 6px;
-            transition: transform 0.3s ease;
+        .hero-cta-row {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .hero-actions a:hover .arrow {
-            transform: translate(2px, 2px);
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .hero-cta:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #fff;
+        }
+
+        .hero-cta-solid {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .hero-cta-solid:hover {
+            background: transparent;
+            color: #fff;
         }
 
         /* ---------- Content column ---------- */
@@ -564,7 +727,8 @@
 
         .section {
             display: grid;
-            grid-template-columns: 52% 48%;
+            grid-template-columns: minmax(0, 1fr);
+            gap: clamp(26px, 3.4vw, 44px);
             align-items: start;
             position: relative;
             border-top: 1px solid var(--line);
@@ -589,15 +753,168 @@
             grid-column: 1;
         }
 
+        .section-head::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            align-self: center;
+            margin-left: 16px;
+            background: var(--line);
+        }
+
         .section-head .serif {
             font-size: clamp(1.9rem, 3vw, 2.7rem);
             line-height: 1;
         }
 
         .section-body {
+            grid-column: 1;
+            max-width: none;
+            padding-top: 0;
+        }
+
+        /* ---------- Per-section layout ---------- */
+        #experience .section-body,
+        #education .section-body,
+        #awards .section-body {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(28px, 4vw, 56px);
+            align-items: start;
+        }
+
+        #experience .entry,
+        #education .entry,
+        #awards .entry {
+            margin-bottom: 0;
+        }
+
+        #certificates .cert {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            grid-template-areas:
+                "meta desc"
+                "title open";
+            gap: 6px clamp(24px, 3vw, 48px);
+            align-items: start;
+        }
+
+        #certificates .cert .meta {
+            grid-area: meta;
+        }
+
+        #certificates .cert h3 {
+            grid-area: title;
+            margin-top: 0;
+        }
+
+        #certificates .cert p {
+            grid-area: desc;
+        }
+
+        #certificates .cert .open {
+            grid-area: open;
+            margin-top: 0;
+            align-self: end;
+        }
+
+        #skills .section-body {
+            max-width: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px clamp(28px, 3.5vw, 56px);
+            align-items: start;
+        }
+
+        #skills .skill {
+            margin-bottom: 0;
+        }
+
+        #languages .section-body {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px clamp(24px, 3vw, 40px);
+        }
+
+        #languages .skill {
+            grid-template-columns: 64px minmax(40px, 1fr) auto;
+            gap: 10px;
+            margin-bottom: 0;
+        }
+
+        .feature .section-body {
+            max-width: none;
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+            gap: clamp(24px, 3vw, 44px) clamp(28px, 3.5vw, 52px);
+            align-items: start;
+        }
+
+        #featured .feature-info {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        #featured .feature-links {
+            grid-column: 1;
+            grid-row: 2;
+            margin-top: 0;
+        }
+
+        #featured .install {
+            grid-column: 1;
+            grid-row: 3;
+            margin-top: 0;
+        }
+
+        #featured .video-frame {
             grid-column: 2;
-            max-width: 360px;
-            padding-top: 2px;
+            grid-row: 1 / span 2;
+        }
+
+        #featured .video-note {
+            grid-column: 2;
+            grid-row: 3;
+            margin-top: 0;
+        }
+
+        #naveex .section-body {
+            max-width: none;
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+            gap: 10px clamp(28px, 3.5vw, 52px);
+            align-items: start;
+        }
+
+        #naveex .section-body>.meta {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        #naveex .section-body>h3 {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        #naveex .section-body>p {
+            grid-column: 1;
+            grid-row: 3;
+        }
+
+        #naveex .app-card {
+            grid-column: 2;
+            grid-row: 1 / span 3;
+        }
+
+        #contact .section-body {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(24px, 3vw, 48px);
+            align-items: start;
+        }
+
+        #contact .contact-block {
+            margin-bottom: 0;
         }
 
         /* ---------- Entries ---------- */
@@ -660,10 +977,19 @@
 
         .entry-links a,
         .feature-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
             text-decoration: none;
             border-bottom: 1px solid rgba(255, 255, 255, 0.35);
             padding-bottom: 1px;
             transition: border-color 0.3s ease;
+        }
+
+        .entry-links .icon,
+        .feature-links .icon {
+            width: 13px;
+            height: 13px;
         }
 
         .entry-links a:hover,
@@ -690,7 +1016,9 @@
         }
 
         .cert .open {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
             margin-top: 14px;
             font-size: 13px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.35);
@@ -709,10 +1037,6 @@
 
         .skill:last-child {
             margin-bottom: 0;
-        }
-
-        #skills .section-body {
-            max-width: 400px;
         }
 
         #skills .skill {
@@ -752,10 +1076,6 @@
         }
 
         /* ---------- Featured ---------- */
-        .feature .section-body {
-            max-width: 560px;
-        }
-
         .feature .lede {
             font-size: 1.05rem;
             color: #ededed;
@@ -830,6 +1150,9 @@
         }
 
         .video-note a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             color: #fff;
             text-decoration: none;
             border-bottom: 1px solid rgba(255, 255, 255, 0.35);
@@ -873,7 +1196,9 @@
         }
 
         .contact-block a {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 9px;
             font-size: 1.15rem;
             text-decoration: none;
             width: fit-content;
@@ -881,8 +1206,19 @@
             transition: border-color 0.3s ease;
         }
 
+        .contact-block a .icon {
+            width: 16px;
+            height: 16px;
+            color: var(--muted);
+            transition: color 0.3s ease;
+        }
+
         .contact-block a:hover {
             border-color: #fff;
+        }
+
+        .contact-block a:hover .icon {
+            color: #fff;
         }
 
         /* ---------- Letter ---------- */
@@ -932,10 +1268,17 @@
         }
 
         .footer a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             color: #fff;
             text-decoration: none;
             border-bottom: 1px solid rgba(255, 255, 255, 0.35);
             padding-bottom: 1px;
+        }
+
+        .footer .icon {
+            transform: rotate(180deg);
         }
 
         /* ---------- Marquee ---------- */
@@ -1044,10 +1387,6 @@
         }
 
         /* ---------- Naveex app card ---------- */
-        #naveex .section-body {
-            max-width: 560px;
-        }
-
         .app-card {
             position: relative;
             display: grid;
@@ -1247,7 +1586,8 @@
             transform: translateX(0);
         }
 
-        .download-btn span {
+        .download-btn span,
+        .download-btn .icon {
             position: relative;
             z-index: 1;
         }
@@ -1274,7 +1614,8 @@
         }
 
         .hero-role,
-        .hero-foot {
+        .hero-stats,
+        .hero-deck {
             animation: rise 1s cubic-bezier(0.22, 0.7, 0.2, 1) both;
         }
 
@@ -1282,8 +1623,12 @@
             animation-delay: 0.12s;
         }
 
-        .hero-foot {
-            animation-delay: 0.24s;
+        .hero-stats {
+            animation-delay: 0.2s;
+        }
+
+        .hero-deck {
+            animation-delay: 0.3s;
         }
 
         @keyframes rise {
@@ -1307,10 +1652,6 @@
             .content {
                 width: 100%;
             }
-
-            .section {
-                grid-template-columns: 42% 58%;
-            }
         }
 
         @media (max-width: 760px) {
@@ -1323,30 +1664,77 @@
             }
 
             .hero-inner {
-                padding: 100px var(--pad) 28px;
+                padding: 90px var(--pad) 26px;
+                gap: 24px;
+            }
+
+            .hero-head {
+                gap: 12px;
             }
 
             .hero-name {
                 font-size: clamp(4.2rem, 23vw, 8rem);
-                margin-bottom: 44px;
+                margin-bottom: 0;
             }
 
-            .hero-foot {
+            .hero-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px 18px;
+                padding: 14px 0;
+            }
+
+            .hero-stat-num {
+                font-size: 1.55rem;
+            }
+
+            .hero-stat-label {
+                font-size: 9px;
+            }
+
+            .hero-deck {
                 grid-template-columns: 1fr;
-                gap: 22px;
-                align-items: start;
+                gap: 20px;
+            }
+
+            .hero-col-about {
+                order: 1;
+            }
+
+            .hero-col-connect {
+                order: 2;
+            }
+
+            .hero-col-now {
+                order: 3;
             }
 
             .hero-about {
                 max-width: 100%;
+                font-size: 13.5px;
+                line-height: 1.55;
             }
 
-            .hero-actions {
-                align-items: flex-start;
-                text-align: left;
+            .hero-tags {
+                margin-top: 10px;
+            }
+
+            .hero-tags span {
+                padding: 4px 8px;
+                font-size: 9px;
+            }
+
+            .hero-now {
+                gap: 9px;
+            }
+
+            .hero-cta-row {
                 flex-direction: row;
-                gap: 24px;
                 flex-wrap: wrap;
+            }
+
+            .hero-cta {
+                width: auto;
+                flex: 1 1 150px;
             }
 
             .hero-role {
@@ -1375,6 +1763,48 @@
             .section-body,
             .feature .section-body {
                 max-width: 100%;
+            }
+
+            #experience .section-body,
+            #education .section-body,
+            #awards .section-body,
+            #skills .section-body,
+            #languages .section-body,
+            .feature .section-body,
+            #naveex .section-body,
+            #contact .section-body {
+                grid-template-columns: 1fr;
+                gap: 26px;
+            }
+
+            #languages .skill {
+                grid-template-columns: 96px minmax(56px, 1fr) 38px;
+                gap: 14px;
+            }
+
+            #certificates .cert {
+                display: block;
+            }
+
+            #certificates .cert h3 {
+                margin-top: 9px;
+            }
+
+            #certificates .cert .open {
+                margin-top: 14px;
+            }
+
+            #featured .feature-info,
+            #featured .feature-links,
+            #featured .install,
+            #featured .video-frame,
+            #featured .video-note,
+            #naveex .section-body>.meta,
+            #naveex .section-body>h3,
+            #naveex .section-body>p,
+            #naveex .app-card {
+                grid-column: 1;
+                grid-row: auto;
             }
 
             .letter {
@@ -1418,7 +1848,8 @@
 
         @media (max-width: 400px) {
             .skill,
-            #skills .skill {
+            #skills .skill,
+            #languages .skill {
                 grid-template-columns: 120px minmax(56px, 1fr) 34px;
                 gap: 10px;
                 font-size: 13px;
@@ -1452,6 +1883,68 @@
     <div class="cursor" id="cursor" aria-hidden="true"></div>
     <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-github" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.2-3.2 4.4 4.4 0 0 1 .1-3.2s1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5a4.4 4.4 0 0 1 .1 3.2 4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z" />
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.3 8.5h4.4V24H.3V8.5Zm7.6 0h4.2v2.1h.1c.6-1.1 2-2.3 4.1-2.3 4.4 0 5.2 2.9 5.2 6.6V24h-4.4v-7.1c0-1.7 0-3.9-2.4-3.9s-2.8 1.9-2.8 3.8V24H7.9V8.5Z" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3.5 7 8.5 6 8.5-6" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+        </symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v16" />
+            <path d="m6 14 6 6 6-6" />
+        </symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7" />
+            <path d="M8 7h9v9" />
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18" />
+            <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" />
+        </symbol>
+        <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+            <path d="m3 8v8l9 5 9-5V8" />
+            <path d="M12 13v8" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 4.5v15L20 12 7 4.5Z" />
+        </symbol>
+        <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 6-6 6 6 6" />
+            <path d="m16 6 6 6-6 6" />
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="2" width="10" height="20" rx="2" />
+            <path d="M11 18h2" />
+        </symbol>
+    </svg>
+
     <!-- Fixed portrait column -->
     <div class="portrait" aria-hidden="true">
         <img src="profile.jpg" alt="">
@@ -1481,7 +1974,9 @@
             </ul>
             <div class="menu-foot">
                 <a href="https://drive.google.com/file/d/1SWpm8rVQXMpRxA7o5MgEYzVjQ6jqgtWb/view?usp=drive_link"
-                    target="_blank" rel="noopener">Download Profile</a>
+                    target="_blank" rel="noopener"><svg class="icon icon-sm">
+                        <use href="#i-download"></use>
+                    </svg>Download Profile</a>
                 <span>R Naveen Patil — 2026</span>
             </div>
         </div>
@@ -1495,30 +1990,102 @@
             </div>
             <div class="spotlight" aria-hidden="true"></div>
             <div class="hero-inner">
-                <h1 class="hero-name">
-                    <span class="line"><span class="first">Naveen</span></span>
-                    <span class="line"><span class="last">Patil</span></span>
-                </h1>
-                <div class="hero-role">
-                    <span>AI Engineer</span>
-                    <span>Cloud Architect</span>
-                    <span>App Developer</span>
-                </div>
-                <div class="hero-foot">
-                    <div class="section-label">
-                        <span class="num">00</span>
-                        <span class="serif">About</span>
+                <div class="hero-head">
+                    <h1 class="hero-name">
+                        <span class="line"><span class="first">Naveen</span></span>
+                        <span class="line"><span class="last">Patil</span></span>
+                    </h1>
+                    <div class="hero-role">
+                        <span>AI Engineer</span>
+                        <span>Cloud Architect</span>
+                        <span>App Developer</span>
                     </div>
-                    <p class="hero-about">
-                        I'm an Information Science engineering student and builder working at the
-                        intersection of AI, cloud and mobile. I focus on agentic AI, intelligent
-                        automation and security-first architecture — turning emerging technology into
-                        software that solves real problems.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="#experience">Scroll Down <span class="arrow">↓</span></a>
-                        <a href="https://drive.google.com/file/d/1SWpm8rVQXMpRxA7o5MgEYzVjQ6jqgtWb/view?usp=drive_link"
-                            target="_blank" rel="noopener">Download Profile <span class="arrow">↗</span></a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">04</span>
+                        <span class="hero-stat-label">Projects shipped</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">01</span>
+                        <span class="hero-stat-label">PyPI package</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">01</span>
+                        <span class="hero-stat-label">Startup co-founded</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">2027</span>
+                        <span class="hero-stat-label">Expected graduation</span>
+                    </div>
+                </div>
+
+                <div class="hero-deck">
+                    <div class="hero-col hero-col-about">
+                        <div class="section-label">
+                            <span class="num">00</span>
+                            <span class="serif">About</span>
+                        </div>
+                        <p class="hero-about">
+                            I'm an Information Science engineering student and builder working at the
+                            intersection of AI, cloud and mobile. I focus on agentic AI, intelligent
+                            automation and security-first architecture — turning emerging technology into
+                            software that solves real problems.
+                        </p>
+                        <div class="hero-tags">
+                            <span>Agentic AI</span>
+                            <span>Cloud &amp; AWS</span>
+                            <span>Flutter</span>
+                            <span>GNSS</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-col hero-col-now">
+                        <span class="hero-col-label">Now</span>
+                        <ul class="hero-now">
+                            <li>
+                                <span>Co-founder</span>
+                                <strong>Naveex Technology</strong>
+                            </li>
+                            <li>
+                                <span>Open source</span>
+                                <strong>Depression.AI on PyPI</strong>
+                            </li>
+                            <li>
+                                <span>Studying</span>
+                                <strong>ISE @ MIT Kundapura</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="hero-col hero-col-connect">
+                        <span class="hero-col-label">Connect</span>
+                        <div class="icon-row">
+                            <a class="icon-btn" href="https://github.com/rnaveenpatil" target="_blank"
+                                rel="noopener" aria-label="GitHub" title="GitHub">
+                                <svg class="icon"><use href="#i-github"></use></svg>
+                            </a>
+                            <a class="icon-btn" href="https://www.linkedin.com/in/r-naveen-patil-a45403292/"
+                                target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+                                <svg class="icon"><use href="#i-linkedin"></use></svg>
+                            </a>
+                            <a class="icon-btn" href="mailto:rnaveenpatil@gmail.com" aria-label="Email" title="Email">
+                                <svg class="icon"><use href="#i-mail"></use></svg>
+                            </a>
+                        </div>
+                        <div class="hero-cta-row">
+                            <a class="hero-cta" href="#experience">
+                                <span>Scroll down</span>
+                                <svg class="icon icon-sm"><use href="#i-arrow-down"></use></svg>
+                            </a>
+                            <a class="hero-cta hero-cta-solid"
+                                href="https://drive.google.com/file/d/1SWpm8rVQXMpRxA7o5MgEYzVjQ6jqgtWb/view?usp=drive_link"
+                                target="_blank" rel="noopener">
+                                <svg class="icon icon-sm"><use href="#i-download"></use></svg>
+                                <span>Download Profile</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1568,9 +2135,13 @@
                             AWS, with support for any agentic LLM API.</p>
                         <div class="entry-links">
                             <a href="https://github.com/rnaveenpatil/depression.ai" target="_blank"
-                                rel="noopener">GitHub ↗</a>
-                            <a href="https://pypi.org/project/depression.ai/" target="_blank" rel="noopener">PyPI
-                                ↗</a>
+                                rel="noopener"><svg class="icon">
+                                    <use href="#i-github"></use>
+                                </svg>GitHub</a>
+                            <a href="https://pypi.org/project/depression.ai/" target="_blank"
+                                rel="noopener"><svg class="icon">
+                                    <use href="#i-package"></use>
+                                </svg>PyPI</a>
                         </div>
                     </article>
 
@@ -1583,9 +2154,13 @@
                             Flutter front end.</p>
                         <div class="entry-links">
                             <a href="https://github.com/rnaveenpatil/pen_to_pixel-ai-model.git" target="_blank"
-                                rel="noopener">Code ↗</a>
+                                rel="noopener"><svg class="icon">
+                                    <use href="#i-code"></use>
+                                </svg>Code</a>
                             <a href="https://huggingface.co/spaces/rnaveenpatil/pen_to_pixel_ai_model" target="_blank"
-                                rel="noopener">Demo ↗</a>
+                                rel="noopener"><svg class="icon">
+                                    <use href="#i-globe"></use>
+                                </svg>Demo</a>
                         </div>
                     </article>
 
@@ -1597,7 +2172,9 @@
                             satellite monitoring.</p>
                         <div class="entry-links">
                             <a href="https://github.com/rnaveenpatil/Navic_support_app.git" target="_blank"
-                                rel="noopener">Code ↗</a>
+                                rel="noopener"><svg class="icon">
+                                    <use href="#i-code"></use>
+                                </svg>Code</a>
                         </div>
                     </article>
 
@@ -1609,7 +2186,9 @@
                             and return detailed information about them.</p>
                         <div class="entry-links">
                             <a href="https://github.com/rnaveenpatil/Bite_safe.git" target="_blank"
-                                rel="noopener">Code ↗</a>
+                                rel="noopener"><svg class="icon">
+                                    <use href="#i-code"></use>
+                                </svg>Code</a>
                         </div>
                     </article>
                 </div>
@@ -1654,7 +2233,9 @@
                         </div>
                         <h3>Certificates &amp; Credentials</h3>
                         <p>Browse the full collection of course certificates and credentials.</p>
-                        <span class="open">Open folder ↗</span>
+                        <span class="open"><svg class="icon icon-sm">
+                                <use href="#i-folder"></use>
+                            </svg>Open folder</span>
                     </a>
                 </div>
             </section>
@@ -1776,16 +2357,26 @@
                     </div>
                     <p class="video-note">Project demo · also shared on
                         <a href="https://www.linkedin.com/posts/r-naveen-patil-a45403292_agenticai-python-opensource-ugcPost-7534316563093565440-hM0Q/"
-                            target="_blank" rel="noopener">LinkedIn</a>.
+                            target="_blank" rel="noopener"><svg class="icon icon-sm">
+                                <use href="#i-linkedin"></use>
+                            </svg>LinkedIn</a>.
                     </p>
 
                     <div class="feature-links">
-                        <a href="https://depressionai.netlify.app/" target="_blank" rel="noopener">Official site
-                            ↗</a>
-                        <a href="https://github.com/rnaveenpatil/depression.ai" target="_blank" rel="noopener">GitHub
-                            ↗</a>
-                        <a href="https://pypi.org/project/depression.ai/" target="_blank" rel="noopener">PyPI ↗</a>
-                        <a href="https://youtu.be/en5f4pOvfL0" target="_blank" rel="noopener">Watch walkthrough ↗</a>
+                        <a href="https://depressionai.netlify.app/" target="_blank" rel="noopener"><svg class="icon">
+                                <use href="#i-globe"></use>
+                            </svg>Official site</a>
+                        <a href="https://github.com/rnaveenpatil/depression.ai" target="_blank" rel="noopener"><svg
+                                class="icon">
+                                <use href="#i-github"></use>
+                            </svg>GitHub</a>
+                        <a href="https://pypi.org/project/depression.ai/" target="_blank" rel="noopener"><svg
+                                class="icon">
+                                <use href="#i-package"></use>
+                            </svg>PyPI</a>
+                        <a href="https://youtu.be/en5f4pOvfL0" target="_blank" rel="noopener"><svg class="icon">
+                                <use href="#i-play"></use>
+                            </svg>Watch walkthrough</a>
                     </div>
 
                     <div class="install">
@@ -1821,7 +2412,13 @@
                             <h4>Naveex App</h4>
                             <p>Navigation, tracking and GNSS diagnostics — built by Naveex.</p>
                             <a class="download-btn" href="https://naveex.netlify.app/" target="_blank" rel="noopener">
-                                <span>Download app</span><span class="dl-icon">↗</span>
+                                <svg class="icon icon-sm">
+                                    <use href="#i-download"></use>
+                                </svg>
+                                <span>Download app</span>
+                                <svg class="icon icon-sm dl-icon">
+                                    <use href="#i-arrow-up-right"></use>
+                                </svg>
                             </a>
                         </div>
                     </div>
@@ -1837,18 +2434,26 @@
                 <div class="section-body">
                     <div class="contact-block reveal">
                         <span class="contact-label">Email</span>
-                        <a href="mailto:rnaveenpatil@gmail.com">rnaveenpatil@gmail.com</a>
+                        <a href="mailto:rnaveenpatil@gmail.com"><svg class="icon">
+                                <use href="#i-mail"></use>
+                            </svg>rnaveenpatil@gmail.com</a>
                     </div>
                     <div class="contact-block reveal">
                         <span class="contact-label">Socials</span>
-                        <a href="https://github.com/rnaveenpatil" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/rnaveenpatil" target="_blank" rel="noopener"><svg class="icon">
+                                <use href="#i-github"></use>
+                            </svg>GitHub</a>
                         <a href="https://www.linkedin.com/in/r-naveen-patil-a45403292/" target="_blank"
-                            rel="noopener">LinkedIn</a>
+                            rel="noopener"><svg class="icon">
+                                <use href="#i-linkedin"></use>
+                            </svg>LinkedIn</a>
                     </div>
                     <div class="contact-block reveal">
                         <span class="contact-label">Resume</span>
                         <a href="https://drive.google.com/file/d/1SWpm8rVQXMpRxA7o5MgEYzVjQ6jqgtWb/view?usp=drive_link"
-                            target="_blank" rel="noopener">Download profile ↗</a>
+                            target="_blank" rel="noopener"><svg class="icon">
+                                <use href="#i-download"></use>
+                            </svg>Download profile</a>
                     </div>
                 </div>
             </section>
@@ -1868,7 +2473,9 @@
             <!-- Footer -->
             <footer class="footer">
                 <span>R Naveen Patil — <span id="year">2026</span></span>
-                <a href="#top">Back to top ↑</a>
+                <a href="#top"><svg class="icon icon-sm">
+                        <use href="#i-arrow-down"></use>
+                    </svg>Back to top</a>
             </footer>
         </div>
     </main>
