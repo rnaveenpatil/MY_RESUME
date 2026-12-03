@@ -837,9 +837,21 @@
         }
 
         #languages .skill {
-            grid-template-columns: 64px minmax(40px, 1fr) auto;
-            gap: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
             margin-bottom: 0;
+        }
+
+        #languages .skill .bar {
+            width: 100%;
+        }
+
+        #languages .skill-val {
+            text-align: left;
         }
 
         .feature .section-body {
@@ -850,31 +862,30 @@
             align-items: start;
         }
 
-        #featured .feature-info {
-            grid-column: 1;
-            grid-row: 1;
+        .feature-copy,
+        .feature-media,
+        .naveex-copy {
+            min-width: 0;
         }
 
-        #featured .feature-links {
-            grid-column: 1;
-            grid-row: 2;
-            margin-top: 0;
+        .feature-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
         }
 
+        .feature-media {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #featured .feature-links,
         #featured .install {
-            grid-column: 1;
-            grid-row: 3;
             margin-top: 0;
-        }
-
-        #featured .video-frame {
-            grid-column: 2;
-            grid-row: 1 / span 2;
         }
 
         #featured .video-note {
-            grid-column: 2;
-            grid-row: 3;
             margin-top: 0;
         }
 
@@ -882,28 +893,8 @@
             max-width: none;
             display: grid;
             grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-            gap: 10px clamp(28px, 3.5vw, 52px);
+            gap: clamp(24px, 3vw, 44px) clamp(28px, 3.5vw, 52px);
             align-items: start;
-        }
-
-        #naveex .section-body>.meta {
-            grid-column: 1;
-            grid-row: 1;
-        }
-
-        #naveex .section-body>h3 {
-            grid-column: 1;
-            grid-row: 2;
-        }
-
-        #naveex .section-body>p {
-            grid-column: 1;
-            grid-row: 3;
-        }
-
-        #naveex .app-card {
-            grid-column: 2;
-            grid-row: 1 / span 3;
         }
 
         #contact .section-body {
@@ -1227,6 +1218,42 @@
             grid-template-columns: 52% 48%;
             padding: clamp(70px, 12vw, 160px) 0 clamp(60px, 9vw, 120px);
             border-top: 1px solid var(--line);
+        }
+
+        .letter-aside {
+            grid-column: 1;
+            max-width: 460px;
+        }
+
+        .letter-title {
+            font-family: var(--serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(2rem, 3.4vw, 3.2rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin: 18px 0 24px;
+        }
+
+        .letter-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+        }
+
+        .letter-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+            padding-bottom: 2px;
+        }
+
+        .letter-links a .icon {
+            width: 14px;
+            height: 14px;
         }
 
         .letter-body {
@@ -1811,6 +1838,11 @@
                 display: block;
             }
 
+            .letter-aside {
+                max-width: 100%;
+                margin-bottom: 36px;
+            }
+
             .letter-body {
                 max-width: 100%;
             }
@@ -2341,47 +2373,52 @@
                     <h2 class="serif">Depression.AI</h2>
                 </div>
                 <div class="section-body">
-                    <div class="feature-info">
-                        <div class="meta"><span>Open Source</span><span class="dot"></span><span>PyPI</span><span
-                                class="dot"></span><span>2026</span></div>
-                        <h3>Your terminal. Your tools. Your model.</h3>
-                        <p class="lede">An A–Z AI agent that runs in your terminal. It can inspect projects, plan
-                            changes, call tools and verify results — across files, shell, Git, MCP and AWS — instead of
-                            only returning text.</p>
+                    <div class="feature-copy">
+                        <div class="feature-info">
+                            <div class="meta"><span>Open Source</span><span class="dot"></span><span>PyPI</span><span
+                                    class="dot"></span><span>2026</span></div>
+                            <h3>Your terminal. Your tools. Your model.</h3>
+                            <p class="lede">An A–Z AI agent that runs in your terminal. It can inspect projects, plan
+                                changes, call tools and verify results — across files, shell, Git, MCP and AWS —
+                                instead of only returning text.</p>
+                        </div>
+
+                        <div class="feature-links">
+                            <a href="https://depressionai.netlify.app/" target="_blank" rel="noopener"><svg
+                                    class="icon">
+                                    <use href="#i-globe"></use>
+                                </svg>Official site</a>
+                            <a href="https://github.com/rnaveenpatil/depression.ai" target="_blank"
+                                rel="noopener"><svg class="icon">
+                                    <use href="#i-github"></use>
+                                </svg>GitHub</a>
+                            <a href="https://pypi.org/project/depression.ai/" target="_blank" rel="noopener"><svg
+                                    class="icon">
+                                    <use href="#i-package"></use>
+                                </svg>PyPI</a>
+                            <a href="https://youtu.be/en5f4pOvfL0" target="_blank" rel="noopener"><svg class="icon">
+                                    <use href="#i-play"></use>
+                                </svg>Watch walkthrough</a>
+                        </div>
+
+                        <div class="install">
+                            <div><span class="prompt">$</span>pip install depression.ai</div>
+                            <div><span class="prompt">$</span>depression</div>
+                        </div>
                     </div>
 
-                    <div class="video-frame">
-                        <video src="depression-ai-demo.mp4" poster="depression-ai-poster.jpg" autoplay muted loop
-                            playsinline controls preload="metadata"
-                            aria-label="Depression.AI project demo video"></video>
-                    </div>
-                    <p class="video-note">Project demo · also shared on
-                        <a href="https://www.linkedin.com/posts/r-naveen-patil-a45403292_agenticai-python-opensource-ugcPost-7534316563093565440-hM0Q/"
-                            target="_blank" rel="noopener"><svg class="icon icon-sm">
-                                <use href="#i-linkedin"></use>
-                            </svg>LinkedIn</a>.
-                    </p>
-
-                    <div class="feature-links">
-                        <a href="https://depressionai.netlify.app/" target="_blank" rel="noopener"><svg class="icon">
-                                <use href="#i-globe"></use>
-                            </svg>Official site</a>
-                        <a href="https://github.com/rnaveenpatil/depression.ai" target="_blank" rel="noopener"><svg
-                                class="icon">
-                                <use href="#i-github"></use>
-                            </svg>GitHub</a>
-                        <a href="https://pypi.org/project/depression.ai/" target="_blank" rel="noopener"><svg
-                                class="icon">
-                                <use href="#i-package"></use>
-                            </svg>PyPI</a>
-                        <a href="https://youtu.be/en5f4pOvfL0" target="_blank" rel="noopener"><svg class="icon">
-                                <use href="#i-play"></use>
-                            </svg>Watch walkthrough</a>
-                    </div>
-
-                    <div class="install">
-                        <div><span class="prompt">$</span>pip install depression.ai</div>
-                        <div><span class="prompt">$</span>depression</div>
+                    <div class="feature-media">
+                        <div class="video-frame">
+                            <video src="depression-ai-demo.mp4" poster="depression-ai-poster.jpg" autoplay muted loop
+                                playsinline controls preload="metadata"
+                                aria-label="Depression.AI project demo video"></video>
+                        </div>
+                        <p class="video-note">Project demo · also shared on
+                            <a href="https://www.linkedin.com/posts/r-naveen-patil-a45403292_agenticai-python-opensource-ugcPost-7534316563093565440-hM0Q/"
+                                target="_blank" rel="noopener"><svg class="icon icon-sm">
+                                    <use href="#i-linkedin"></use>
+                                </svg>LinkedIn</a>.
+                        </p>
                     </div>
                 </div>
             </section>
@@ -2393,11 +2430,19 @@
                     <h2 class="serif">Naveex</h2>
                 </div>
                 <div class="section-body">
-                    <div class="meta"><span>Naveex Technology</span><span class="dot"></span><span>Co-Founder</span><span
-                            class="dot"></span><span>2026</span></div>
-                    <h3>Navigation infrastructure, end to end.</h3>
-                    <p>A navigation technology startup bringing together the hardware, software, databases and
-                        cloud support needed to build and connect navigation products.</p>
+                    <div class="naveex-copy">
+                        <div class="meta"><span>Naveex Technology</span><span class="dot"></span><span>Co-Founder</span><span
+                                class="dot"></span><span>2026</span></div>
+                        <h3>Navigation infrastructure, end to end.</h3>
+                        <p>A navigation technology startup bringing together the hardware, software, databases and
+                            cloud support needed to build and connect navigation products.</p>
+                        <div class="hero-tags">
+                            <span>Hardware</span>
+                            <span>Software</span>
+                            <span>Databases</span>
+                            <span>Cloud</span>
+                        </div>
+                    </div>
 
                     <div class="app-card reveal" data-tilt>
                         <div class="phone" aria-hidden="true">
@@ -2460,6 +2505,22 @@
 
             <!-- Letter -->
             <section class="letter">
+                <div class="letter-aside reveal">
+                    <div class="section-label">
+                        <span class="num">10</span>
+                        <span class="serif">Note</span>
+                    </div>
+                    <h2 class="letter-title">Let's build something useful together.</h2>
+                    <div class="letter-links">
+                        <a href="mailto:rnaveenpatil@gmail.com"><svg class="icon">
+                                <use href="#i-mail"></use>
+                            </svg>Email me</a>
+                        <a href="https://www.linkedin.com/in/r-naveen-patil-a45403292/" target="_blank"
+                            rel="noopener"><svg class="icon">
+                                <use href="#i-linkedin"></use>
+                            </svg>LinkedIn</a>
+                    </div>
+                </div>
                 <div class="letter-body reveal">
                     <p>Dear visitor,</p>
                     <p>Thank you for stopping by and taking the time to look through my work. If you'd like to build
