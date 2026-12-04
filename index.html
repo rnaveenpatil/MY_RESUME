@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>R Naveen Patil — AI Engineer, Cloud Architect & App Developer</title>
+    <title>R Naveen Patil — AI Engineer, Jr Cloud Engineer & App Developer</title>
     <meta name="description"
         content="Portfolio of R Naveen Patil — AI engineer, cloud architect and app developer building agentic AI, intelligent automation and security-first systems.">
     <meta name="author" content="R Naveen Patil">
-    <meta property="og:title" content="R Naveen Patil — AI Engineer, Cloud Architect & App Developer">
+    <meta property="og:title" content="R Naveen Patil — AI Engineer, Jr Cloud Engineer & App Developer">
     <meta property="og:description"
         content="AI engineer and builder working at the intersection of agentic AI, cloud and mobile.">
     <meta property="og:type" content="website">
@@ -822,36 +822,54 @@
             max-width: none;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px clamp(28px, 3.5vw, 56px);
+            gap: 0 clamp(28px, 3.5vw, 56px);
             align-items: start;
         }
 
-        #skills .skill {
-            margin-bottom: 0;
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 0;
+            border-top: 1px solid var(--line);
+            font-size: 15px;
+            font-weight: 500;
+            color: #e8e8e8;
+        }
+
+        .skill-item::before {
+            content: "";
+            flex: 0 0 auto;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fff;
+            opacity: .85;
         }
 
         #languages .section-body {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px clamp(24px, 3vw, 40px);
+            gap: 0 clamp(24px, 3vw, 40px);
         }
 
-        #languages .skill {
+        .language-item {
             display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 8px;
-            padding-top: 14px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 0;
             border-top: 1px solid var(--line);
-            margin-bottom: 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: #e8e8e8;
         }
 
-        #languages .skill .bar {
-            width: 100%;
-        }
-
-        #languages .skill-val {
-            text-align: left;
+        .lang-level {
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
         }
 
         .feature .section-body {
@@ -988,6 +1006,113 @@
             border-color: #fff;
         }
 
+        /* ---------- Event gallery ---------- */
+        .event-gallery-head {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: clamp(8px, 1.6vw, 18px);
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+        }
+
+        .event-kicker {
+            font-size: 10.5px;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .event-gallery-head a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .event-gallery-head a:hover {
+            color: #fff;
+        }
+
+        .event-gallery-head .icon {
+            width: 12px;
+            height: 12px;
+        }
+
+        .event-gallery {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(14px, 2vw, 24px);
+        }
+
+        .event-card {
+            display: flex;
+            flex-direction: column;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .event-media {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3 / 2;
+            background: #141414;
+            border: 1px solid var(--line);
+        }
+
+        .event-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) contrast(1.05);
+            transition: transform 0.7s cubic-bezier(0.22, 0.7, 0.2, 1), filter 0.7s ease;
+        }
+
+        .event-card:hover .event-media img {
+            transform: scale(1.05);
+            filter: grayscale(0);
+        }
+
+        .event-card .meta {
+            margin-top: 12px;
+        }
+
+        .event-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+            margin: 6px 0 0;
+        }
+
+        .event-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            transition: color 0.3s ease;
+        }
+
+        .event-card:hover .event-link {
+            color: #fff;
+        }
+
+        .event-link .icon {
+            width: 11px;
+            height: 11px;
+        }
+
         /* ---------- Certificates ---------- */
         .cert {
             display: block;
@@ -1014,56 +1139,6 @@
             font-size: 13px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.35);
             padding-bottom: 1px;
-        }
-
-        /* ---------- Skills & languages ---------- */
-        .skill {
-            display: grid;
-            grid-template-columns: minmax(96px, 1fr) minmax(70px, 1.6fr) 38px;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-
-        .skill:last-child {
-            margin-bottom: 0;
-        }
-
-        #skills .skill {
-            grid-template-columns: 140px minmax(70px, 1fr) 38px;
-        }
-
-        .skill-name {
-            color: #e8e8e8;
-            font-weight: 500;
-        }
-
-        .bar {
-            height: 6px;
-            background: rgba(158, 158, 158, 0.28);
-            border-radius: 3px;
-            overflow: hidden;
-        }
-
-        .bar-fill {
-            display: block;
-            height: 100%;
-            width: 0;
-            background: #ffffff;
-            border-radius: 3px;
-            transition: width 1.1s cubic-bezier(0.22, 0.7, 0.2, 1) 0.15s;
-        }
-
-        .skill.in .bar-fill {
-            width: var(--level);
-        }
-
-        .skill-val {
-            font-size: 13px;
-            color: var(--muted);
-            text-align: right;
-            font-variant-numeric: tabular-nums;
         }
 
         /* ---------- Featured ---------- */
@@ -1804,9 +1879,19 @@
                 gap: 26px;
             }
 
-            #languages .skill {
-                grid-template-columns: 96px minmax(56px, 1fr) 38px;
-                gap: 14px;
+            #skills .section-body,
+            #languages .section-body {
+                gap: 0;
+            }
+
+            .event-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .event-gallery-head {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
             }
 
             #certificates .cert {
@@ -1879,11 +1964,9 @@
         }
 
         @media (max-width: 400px) {
-            .skill,
-            #skills .skill,
-            #languages .skill {
-                grid-template-columns: 120px minmax(56px, 1fr) 34px;
-                gap: 10px;
+
+            .skill-item,
+            .language-item {
                 font-size: 13px;
             }
         }
@@ -2029,7 +2112,7 @@
                     </h1>
                     <div class="hero-role">
                         <span>AI Engineer</span>
-                        <span>Cloud Architect</span>
+                        <span>Jr Cloud Engineer</span>
                         <span>App Developer</span>
                     </div>
                 </div>
@@ -2045,7 +2128,7 @@
                     </div>
                     <div class="hero-stat">
                         <span class="hero-stat-num">01</span>
-                        <span class="hero-stat-label">Startup co-founded</span>
+                        <span class="hero-stat-label">Naveex app built</span>
                     </div>
                     <div class="hero-stat">
                         <span class="hero-stat-num">2027</span>
@@ -2077,8 +2160,8 @@
                         <span class="hero-col-label">Now</span>
                         <ul class="hero-now">
                             <li>
-                                <span>Co-founder</span>
-                                <strong>Naveex Technology</strong>
+                                <span>We built</span>
+                                <strong>Naveex App</strong>
                             </li>
                             <li>
                                 <span>Open source</span>
@@ -2279,33 +2362,15 @@
                     <h2 class="serif">Skills</h2>
                 </div>
                 <div class="section-body">
-                    <div class="skill reveal"><span class="skill-name">Python</span><span class="bar"><span
-                                class="bar-fill" style="--level:92%"></span></span><span class="skill-val">92</span>
-                    </div>
-                    <div class="skill reveal"><span class="skill-name">Agentic AI / RAG</span><span
-                            class="bar"><span class="bar-fill" style="--level:90%"></span></span><span
-                            class="skill-val">90</span></div>
-                    <div class="skill reveal"><span class="skill-name">TensorFlow / Keras</span><span
-                            class="bar"><span class="bar-fill" style="--level:88%"></span></span><span
-                            class="skill-val">88</span></div>
-                    <div class="skill reveal"><span class="skill-name">Flutter / Dart</span><span class="bar"><span
-                                class="bar-fill" style="--level:90%"></span></span><span
-                            class="skill-val">90</span></div>
-                    <div class="skill reveal"><span class="skill-name">Java / Android</span><span class="bar"><span
-                                class="bar-fill" style="--level:85%"></span></span><span
-                            class="skill-val">85</span></div>
-                    <div class="skill reveal"><span class="skill-name">FastAPI / MySQL</span><span class="bar"><span
-                                class="bar-fill" style="--level:86%"></span></span><span
-                            class="skill-val">86</span></div>
-                    <div class="skill reveal"><span class="skill-name">AWS / Docker</span><span class="bar"><span
-                                class="bar-fill" style="--level:85%"></span></span><span
-                            class="skill-val">85</span></div>
-                    <div class="skill reveal"><span class="skill-name">Kubernetes / CI-CD</span><span
-                            class="bar"><span class="bar-fill" style="--level:82%"></span></span><span
-                            class="skill-val">82</span></div>
-                    <div class="skill reveal"><span class="skill-name">GNSS Software</span><span class="bar"><span
-                                class="bar-fill" style="--level:80%"></span></span><span
-                            class="skill-val">80</span></div>
+                    <div class="skill-item reveal">Python</div>
+                    <div class="skill-item reveal">Agentic AI / RAG</div>
+                    <div class="skill-item reveal">TensorFlow / Keras</div>
+                    <div class="skill-item reveal">Flutter / Dart</div>
+                    <div class="skill-item reveal">Java / Android</div>
+                    <div class="skill-item reveal">FastAPI / MySQL</div>
+                    <div class="skill-item reveal">AWS / Docker</div>
+                    <div class="skill-item reveal">Kubernetes / CI-CD</div>
+                    <div class="skill-item reveal">GNSS Software</div>
                 </div>
             </section>
 
@@ -2316,15 +2381,9 @@
                     <h2 class="serif">Languages</h2>
                 </div>
                 <div class="section-body">
-                    <div class="skill reveal"><span class="skill-name">English</span><span class="bar"><span
-                                class="bar-fill" style="--level:95%"></span></span><span
-                            class="skill-val">Fluent</span></div>
-                    <div class="skill reveal"><span class="skill-name">Kannada</span><span class="bar"><span
-                                class="bar-fill" style="--level:100%"></span></span><span
-                            class="skill-val">Native</span></div>
-                    <div class="skill reveal"><span class="skill-name">Hindi</span><span class="bar"><span
-                                class="bar-fill" style="--level:75%"></span></span><span
-                            class="skill-val">Working</span></div>
+                    <div class="language-item reveal"><span>English</span><span class="lang-level">Fluent</span></div>
+                    <div class="language-item reveal"><span>Kannada</span><span class="lang-level">Native</span></div>
+                    <div class="language-item reveal"><span>Hindi</span><span class="lang-level">Working</span></div>
                 </div>
             </section>
 
@@ -2363,6 +2422,56 @@
                         <h3>Science Exhibition</h3>
                         <p>Presented a project at the Baindur Utsava Science Exhibition, Karnataka.</p>
                     </article>
+
+                    <div class="event-gallery-head reveal">
+                        <span class="event-kicker">Event posts</span>
+                        <a href="https://www.linkedin.com/in/r-naveen-patil-a45403292/" target="_blank"
+                            rel="noopener">
+                            <svg class="icon"><use href="#i-linkedin"></use></svg>
+                            <span>View all on LinkedIn</span>
+                        </a>
+                    </div>
+                    <div class="event-gallery">
+                        <a class="event-card reveal"
+                            href="https://www.linkedin.com/posts/r-naveen-patil-a45403292_ideathon2k25-spacetech-navic-activity-7398090090071322625-W5iL"
+                            target="_blank" rel="noopener">
+                            <div class="event-media">
+                                <img src="event-ideathon.jpg" alt="Team at Ideathon 2K25 in Bengaluru" loading="lazy">
+                            </div>
+                            <div class="meta"><span>Ideathon 2K25</span><span class="dot"></span><span>Bengaluru</span>
+                            </div>
+                            <h3>1st Place — Space Tech</h3>
+                            <span class="event-link">View post <svg class="icon">
+                                    <use href="#i-arrow-up-right"></use>
+                                </svg></span>
+                        </a>
+                        <a class="event-card reveal"
+                            href="https://www.linkedin.com/posts/r-naveen-patil-a45403292_innovation-teamwork-studentinnovators-activity-7408542744605995008-Rghn"
+                            target="_blank" rel="noopener">
+                            <div class="event-media">
+                                <img src="event-nitte.jpg" alt="Team receiving the third prize at Nitte Young Innovators Summit 2025"
+                                    loading="lazy">
+                            </div>
+                            <div class="meta"><span>Nitte Summit</span><span class="dot"></span><span>2025</span></div>
+                            <h3>Third Prize</h3>
+                            <span class="event-link">View post <svg class="icon">
+                                    <use href="#i-arrow-up-right"></use>
+                                </svg></span>
+                        </a>
+                        <a class="event-card reveal"
+                            href="https://www.linkedin.com/posts/r-naveen-patil-a45403292_hackathon-vitchennai-mitk-activity-7389326708660666368-_VYT"
+                            target="_blank" rel="noopener">
+                            <div class="event-media">
+                                <img src="event-hackacure.jpg" alt="Hack-A-Cure hackathon at VIT Chennai" loading="lazy">
+                            </div>
+                            <div class="meta"><span>HACK A CURE</span><span class="dot"></span><span>VIT Chennai</span>
+                            </div>
+                            <h3>Hackathon Participant</h3>
+                            <span class="event-link">View post <svg class="icon">
+                                    <use href="#i-arrow-up-right"></use>
+                                </svg></span>
+                        </a>
+                    </div>
                 </div>
             </section>
 
@@ -2431,11 +2540,11 @@
                 </div>
                 <div class="section-body">
                     <div class="naveex-copy">
-                        <div class="meta"><span>Naveex Technology</span><span class="dot"></span><span>Co-Founder</span><span
+                        <div class="meta"><span>Naveex Technology</span><span class="dot"></span><span>Built by us</span><span
                                 class="dot"></span><span>2026</span></div>
                         <h3>Navigation infrastructure, end to end.</h3>
-                        <p>A navigation technology startup bringing together the hardware, software, databases and
-                            cloud support needed to build and connect navigation products.</p>
+                        <p>A navigation app we built, bringing together the hardware, software, databases and cloud
+                            support needed to track, diagnose and navigate.</p>
                         <div class="hero-tags">
                             <span>Hardware</span>
                             <span>Software</span>
@@ -2455,7 +2564,7 @@
                         <div class="app-info">
                             <span class="live"><i></i> Live</span>
                             <h4>Naveex App</h4>
-                            <p>Navigation, tracking and GNSS diagnostics — built by Naveex.</p>
+                            <p>Navigation, tracking and GNSS diagnostics — built by us.</p>
                             <a class="download-btn" href="https://naveex.netlify.app/" target="_blank" rel="noopener">
                                 <svg class="icon icon-sm">
                                     <use href="#i-download"></use>
@@ -2526,7 +2635,7 @@
                     <p>Thank you for stopping by and taking the time to look through my work. If you'd like to build
                         something together, or simply talk shop about AI and systems, my inbox is always open.</p>
                     <p>Sincerely,</p>
-                    <div class="signature">Naveen</div>
+                    <div class="signature">Naveen Patil</div>
                     <div class="signature-name">R Naveen Patil</div>
                 </div>
             </section>
